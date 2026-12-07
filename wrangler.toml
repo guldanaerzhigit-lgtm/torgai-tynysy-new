@@ -6,7 +6,7 @@ migrations_dir = "migrations"
 [[d1_databases]]
 binding = "DB"
 database_name = "torgai-tynysy-db"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "048c0207-2cf0-4bc0-8b48-e3f23ce49b49"
 
 [[r2_buckets]]
 binding = "MEDIA"
