@@ -129,3 +129,48 @@
 @media(max-width:600px){
  .articlebody img[style*="float"],.articlebody img[align="left"],.articlebody img[align="right"]{float:none!important;display:block!important;margin:16px auto!important;max-width:100%!important}
 }
+
+
+/* Article image sizing and alignment */
+.articlebody img,
+.articlepreview .articlebody img {
+  max-width: 60%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.articlebody img[align="center"],
+.articlepreview .articlebody img[align="center"] {
+  display: block;
+  margin: 18px auto;
+  float: none;
+}
+.articlebody img[align="left"],
+.articlepreview .articlebody img[align="left"] {
+  float: left;
+  display: block;
+  margin: 4px 20px 14px 0;
+}
+.articlebody img[align="right"],
+.articlepreview .articlebody img[align="right"] {
+  float: right;
+  display: block;
+  margin: 4px 0 14px 20px;
+}
+.articlebody ul:empty,
+.articlebody ol:empty,
+.articlebody li:empty {
+  display: none;
+}
+@media (max-width: 700px) {
+  .articlebody img,
+  .articlepreview .articlebody img {
+    max-width: 100%;
+  }
+  .articlebody img[align="left"],
+  .articlebody img[align="right"] {
+    float: none;
+    display: block;
+    margin: 16px auto;
+  }
+}
