@@ -11,7 +11,7 @@ type SummernoteJQuery = { summernote: (arg?: any, ...args:any[])=>any };
 declare global { interface Window { jQuery?: any; } }
 function RichTextEditor({initialValue,onChange,onImageUpload}:{initialValue:string;onChange:(v:string)=>void;onImageUpload:(file:File)=>Promise<string>}){
  const host=useRef<HTMLDivElement>(null);const changeRef=useRef(onChange);const uploadRef=useRef(onImageUpload);changeRef.current=onChange;uploadRef.current=onImageUpload;
- useEffect(()=>{const $=window.jQuery;if(!host.current||!$||!$.fn?.summernote)return;const el=$(host.current);el.summernote({height:420,lang:"ru-RU",placeholder:"Мақаланың толық мәтінін осында енгізіңіз...",toolbar:[["style",["style"]],["font",["bold","italic","underline","clear"]],["fontname",["fontname"]],["fontsize",["fontsize"]],["color",["color"]],["para",["ul","ol","paragraph"]],["insert",["link","picture","table","hr"]],["view",["fullscreen","codeview","help"]]],styleTags:["p","blockquote","h2","h3","h4"],fontNames:["Arial","Georgia","Tahoma","Times New Roman","Verdana"],fontSizes:["10","12","14","16","18","20","24","28","32","36"],callbacks:{onChange:(contents:string)=>{changeRef.current(contents);},onImageUpload:async(files:File[])=>{for(const file of files){try{const url=await uploadRef.current(file);el.summernote("insertImage",url);}catch(e){alert(e instanceof Error?e.message:"Суретті жүктеу мүмкін болмады");}}}}});el.summernote("code",initialValue||"");return()=>{try{el.summernote("destroy");}catch{}};},[]);
+ useEffect(()=>{const $=window.jQuery;if(!host.current||!$||!$.fn?.summernote)return;const el=$(host.current);el.summernote({height:420,lang:"kk-KZ",placeholder:"Мақаланың толық мәтінін осында енгізіңіз...",toolbar:[["style",["style"]],["font",["bold","italic","underline","clear"]],["fontname",["fontname"]],["fontsize",["fontsize"]],["color",["color"]],["para",["ul","ol","paragraph"]],["insert",["link","picture","table","hr"]],["view",["fullscreen","codeview","help"]]],styleTags:["p","blockquote","h2","h3","h4"],fontNames:["Arial","Georgia","Tahoma","Times New Roman","Verdana"],fontSizes:["10","12","14","16","18","20","24","28","32","36"],callbacks:{onChange:(contents:string)=>{changeRef.current(contents);},onImageUpload:async(files:File[])=>{for(const file of files){try{const url=await uploadRef.current(file);el.summernote("insertImage",url);}catch(e){alert(e instanceof Error?e.message:"Суретті жүктеу мүмкін болмады");}}}}});el.summernote("code",initialValue||"");return()=>{try{el.summernote("destroy");}catch{}};},[]);
  return <div className="summernote-wrap"><div ref={host}/><small className="hint">Мәтінді пішімдеу, сурет, кесте, сілтеме және видео қосу құралдары.</small></div>;
 }
 function safeArticleHtml(input:string){
@@ -21,7 +21,7 @@ function safeArticleHtml(input:string){
  const images=Array.from(doc.body.querySelectorAll("img"));
  for(const img of images){
   const own=img.getAttribute("style")||"";
-  const parent=img.closest("p,div");
+  const parent=img.closest("p,div") as HTMLElement | null;
   const parentStyle=parent?.getAttribute("style")||"";
   const get=(raw:string,key:string)=>new RegExp("(?:^|;)\\s*"+key+"\\s*:\\s*([^;]+)","i").exec(raw)?.[1]?.trim().toLowerCase()||"";
   const float=get(own,"float")||get(parentStyle,"float");

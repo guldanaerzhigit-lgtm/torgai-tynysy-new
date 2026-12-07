@@ -14,6 +14,7 @@ import "./styles.css";
 async function bootstrap() {
   await import("summernote/dist/summernote-lite.js");
   await import("summernote/dist/lang/summernote-ru-RU.js");
+  await import("./summernote-kk-KZ");
 
   ReactDOM.createRoot(document.getElementById("root")!).render(
     <React.StrictMode>
