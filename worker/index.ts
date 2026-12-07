@@ -17,22 +17,26 @@ const isAllowedOrigin=(origin:string,env:Env)=>{if(!origin)return false;try{cons
 const allowed=(req:Request,env:Env)=>isAllowedOrigin(req.headers.get("Origin")||"",env);
 const cookie=(value:string,maxAge=28800)=>`tt_session=${value}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=${maxAge}`;
 const slugify=(s:string)=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9а-яәіңғүұқөһ]+/gi,"-").replace(/^-|-$/g,"");
+const categoryExists=async(env:Env,name:string)=>!!(await env.DB.prepare("SELECT id FROM categories WHERE name_kk=?").bind(name).first());
+const validArticleFields=(v:Record<string,any>)=>typeof v.title==="string"&&v.title.trim().length>0&&v.title.trim().length<=250&&typeof v.body==="string"&&v.body.trim().length>0&&v.body.length<=200000&&(!v.excerpt||typeof v.excerpt==="string"&&v.excerpt.length<=600);
 const can=(u:User,roles:Role[])=>roles.includes(u.role);
 async function body(req:Request){try{return await req.json() as Record<string,any>}catch{return null}}
 async function verifyTurnstile(token:string,req:Request,env:Env){if(!token||!env.TURNSTILE_SECRET)return false;const form=new FormData();form.append("secret",env.TURNSTILE_SECRET);form.append("response",token);const ip=req.headers.get("CF-Connecting-IP");if(ip)form.append("remoteip",ip);try{const response=await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify",{method:"POST",body:form});const result=await response.json() as {success?:boolean};return result.success===true;}catch{return false;}}
 async function handle(req:Request,env:Env):Promise<Response>{
  const url=new URL(req.url),path=url.pathname,method=req.method;
- if(method==="OPTIONS")return new Response(null,{status:204,headers:{"access-control-allow-origin":env.ALLOWED_ORIGIN||url.origin,"access-control-allow-methods":"GET,POST,PUT,DELETE,OPTIONS","access-control-allow-headers":"Content-Type","access-control-allow-credentials":"true","vary":"Origin"}});
+ if(method==="OPTIONS"){const origin=req.headers.get("Origin")||"";return new Response(null,{status:204,headers:{"access-control-allow-origin":isAllowedOrigin(origin,env)?origin:"null","access-control-allow-methods":"GET,POST,PUT,PATCH,DELETE,OPTIONS","access-control-allow-headers":"Content-Type","access-control-allow-credentials":"true","vary":"Origin"}});}
+ if(["POST","PUT","PATCH","DELETE"].includes(method)&&!allowed(req,env))return json({error:"Бұл әрекетке сайттың рұқсат етілген доменінен ғана қол жеткізуге болады"},403);
  if(path==="/api/health"){try{await env.DB.prepare("SELECT 1 AS ok").first();return json({ok:true,database:true,storage:!!env.MEDIA,service:env.SITE_NAME||"Торғай тынысы API"});}catch{return json({ok:false,database:false,storage:!!env.MEDIA,service:env.SITE_NAME||"Торғай тынысы API"},503);}}
  if(path==="/api/categories"&&method==="GET"){const {results}=await env.DB.prepare("SELECT id,name_kk,slug FROM categories ORDER BY name_kk").all();return json(results);}
  if(path==="/api/site-content/about"&&method==="GET"){const {results}=await env.DB.prepare("SELECT content_key,content_value FROM site_content WHERE page_key='about'").all<{content_key:string,content_value:string}>();return json(Object.fromEntries(results.map(x=>[x.content_key,x.content_value])));}
 
  if(path==="/api/auth/bootstrap"&&method==="POST"){
-  const count=await env.DB.prepare("SELECT COUNT(*) AS n FROM users").first<{n:number}>();if((count?.n||0)>0)return json({error:"Алғашқы әкімші тіркеліп қойған"},409);
+  const count=await env.DB.prepare("SELECT COUNT(*) AS n FROM users").first<{n:number}>();if((count?.n||0)>0)return json({error:"Алғашқы әкімші тіркеліп қойған"},409);if(!env.BOOTSTRAP_SECRET||env.BOOTSTRAP_SECRET.length<32)return json({error:"Әкімшіні тіркеу құпия кілті серверде бапталмаған"},503);
   const v=await body(req);if(!v||v.secret!==env.BOOTSTRAP_SECRET||typeof v.email!=="string"||typeof v.password!=="string"||v.password.length<12||!(await verifyTurnstile(v.turnstileToken,req,env)))return json({error:"Құпия кілт, email, 12 таңбалы құпиясөз және Turnstile тексеруі қажет"},400);
   const id=crypto.randomUUID();await env.DB.prepare("INSERT INTO users(id,email,password_hash,role) VALUES(?,?,?,'admin')").bind(id,v.email.toLowerCase(),await passwordHash(v.password)).run();return json({ok:true,message:"Әкімші жасалды. Енді жүйеге кіріңіз."},201);
  }
  if(path==="/api/auth/login"&&method==="POST"){
+  if(!env.SESSION_SECRET||env.SESSION_SECRET.length<32)return json({error:"Сессия құпия кілті серверде дұрыс бапталмаған"},503);
   const v=await body(req);if(!v||typeof v.email!=="string"||typeof v.password!=="string")return json({error:"Email және құпиясөз қажет"},400);if(!(await verifyTurnstile(v.turnstileToken,req,env)))return json({error:"Turnstile тексеруінен өтіңіз"},400);
   const row=await env.DB.prepare("SELECT id,email,password_hash,role FROM users WHERE email=?").bind(v.email.trim().toLowerCase()).first<any>();
   if(!row||!(await verifyPassword(v.password,row.password_hash)))return json({error:"Email немесе құпиясөз қате"},401);
