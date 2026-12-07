@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<rect width="128" height="128" rx="4" fill="#812d43"/>
+<path d="M17 18h94v92H17z" fill="none" stroke="#f5e9dc" stroke-width="2" opacity=".7"/>
+<path d="M30 34h68M30 94h68" stroke="#d8b58a" stroke-width="2"/>
+<text x="64" y="82" text-anchor="middle" fill="#fffaf2" font-family="Georgia,serif" font-size="51" font-weight="700" letter-spacing="-5">ТТ</text>
+<path d="M48 23h32" stroke="#d8b58a" stroke-width="2"/>
+</svg>
