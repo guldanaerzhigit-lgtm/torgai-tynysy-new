@@ -63,6 +63,30 @@ function safeArticleHtml(input:string){
   }
  };
  walk(doc.body);
+ // Remove empty list bullets and blank paragraphs left behind by the rich-text editor.
+ doc.body.querySelectorAll("li").forEach((li)=>{
+  if(!li.textContent?.trim()&&!li.querySelector("img,table"))li.remove();
+ });
+ doc.body.querySelectorAll("ul,ol").forEach((list)=>{
+  if(!list.querySelector("li"))list.remove();
+ });
+ doc.body.querySelectorAll("p,div").forEach((block)=>{
+  if(!block.textContent?.trim()&&!block.querySelector("img,table,br"))block.remove();
+ });
+ // Give images a restrained default size; keep explicit left/right alignment.
+ doc.body.querySelectorAll("img").forEach((img)=>{
+  const align=img.getAttribute("align")?.toLowerCase();
+  const style=img.getAttribute("style")||"";
+  if(!/max-width\s*:/i.test(style))img.style.maxWidth="60%";
+  if(!/height\s*:/i.test(style))img.style.height="auto";
+  if(align==="left"||align==="right"){
+   img.style.display="block";
+  }else{
+   img.setAttribute("align","center");
+   img.style.display="block";
+   img.style.margin="18px auto";
+  }
+ });
  return doc.body.innerHTML;
 }
 
