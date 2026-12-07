@@ -14,6 +14,6 @@ bucket_name = "torgai-tynysy-media"
 
 [vars]
 SITE_NAME = "Торғай тынысы"
-ALLOWED_ORIGIN = "https://YOUR-PAGES-PROJECT.pages.dev"
+ALLOWED_ORIGIN = "https://torgai-tynysy-new.pages.dev"
 [triggers]
 crons = ["*/5 * * * *"]
