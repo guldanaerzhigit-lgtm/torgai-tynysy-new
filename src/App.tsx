@@ -24,7 +24,7 @@ function Admin(){const [user,setUser]=useState<User|null>(null),[checking,setChe
  const [newEmail,setNewEmail]=useState(""),[newPassword,setNewPassword]=useState(""),[newRole,setNewRole]=useState("editor");
  const [bootstrapSecret,setBootstrapSecret]=useState(""),[showBootstrap,setShowBootstrap]=useState(false);const [issues,setIssues]=useState<Issue[]>([]);const [users,setUsers]=useState<any[]>([]);const [articles,setArticles]=useState<any[]>([]);const [editingId,setEditingId]=useState<number|null>(null);
  const navigate=useNavigate();
- const request=async(path:string,opts:RequestInit={})=>{const r=await fetch(api(path),{...opts,credentials:"include",headers:opts.body instanceof FormData?opts.headers:{"content-type":"application/json",...(opts.headers||{})}});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||"Сұрау орындалмады");return data;};
+ const request=async(path:string,opts:RequestInit={}):Promise<any>=>{const r=await fetch(api(path),{...opts,credentials:"include",headers:opts.body instanceof FormData?opts.headers:{"content-type":"application/json",...(opts.headers||{})}});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||"Сұрау орындалмады");return data;};
  useEffect(()=>{request("/api/auth/me").then(d=>setUser(d.user)).catch(()=>setUser(null)).finally(()=>setChecking(false));},[]);
  const loadIssues=()=>request("/api/issues").then(setIssues).catch(()=>setIssues([]));const loadUsers=()=>request("/api/users").then(setUsers).catch(e=>setError(e.message));const loadArticles=()=>request("/api/articles").then(setArticles).catch(()=>setArticles([]));
  useEffect(()=>{if(user){loadIssues();loadArticles();if(user.role==="admin")loadUsers();}},[user]);
