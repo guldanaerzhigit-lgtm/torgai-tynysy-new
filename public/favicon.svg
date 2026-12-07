@@ -1,6 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<rect width="64" height="64" rx="5" fill="#812d43"/>
-<rect x="5" y="5" width="54" height="54" fill="none" stroke="#f5e9dc" stroke-width="1.5"/>
-<text x="32" y="43" text-anchor="middle" fill="#fffaf2" font-family="Georgia,serif" font-size="28" font-weight="700" letter-spacing="-3">ТТ</text>
-<path d="M15 12h34M15 52h34" stroke="#d8b58a" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">Торғай тынысы — favicon</title>
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#063866"/><stop offset="1" stop-color="#0878ad"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5c34b"/><stop offset="1" stop-color="#d89417"/></linearGradient>
+  </defs>
+  <rect x="12" y="12" width="488" height="488" rx="104" fill="#fff" stroke="url(#blue)" stroke-width="12"/>
+  <path d="M80 270 A178 178 0 0 1 385 108" fill="none" stroke="url(#gold)" stroke-width="17" stroke-linecap="round"/>
+  <path d="M308 118 C330 104 346 80 360 55 C363 81 357 98 347 113 C369 105 391 98 414 101 C394 116 371 125 348 128 C330 143 310 149 287 147 C304 136 315 129 321 121 C303 130 286 135 269 134 C282 125 295 121 308 118Z" fill="url(#blue)"/>
+  <g fill="url(#gold)" stroke="#d99a20" stroke-width="3" stroke-linejoin="round">
+    <path d="M105 410 Q125 320 174 236" fill="none" stroke-width="9" stroke-linecap="round"/>
+    <path d="M127 354 Q89 342 83 312 Q116 315 127 354Z"/>
+    <path d="M143 323 Q139 287 166 267 Q174 300 143 323Z"/>
+    <path d="M157 291 Q125 277 125 250 Q155 257 157 291Z"/>
+    <path d="M174 261 Q178 229 205 216 Q204 246 174 261Z"/>
+    <path d="M116 386 Q83 381 69 354 Q102 352 116 386Z"/>
+  </g>
+  <text x="165" y="350" font-family="Georgia, 'Times New Roman', serif" font-size="222" font-weight="bold" fill="#073967">Т</text>
+  <text x="310" y="350" font-family="Georgia, 'Times New Roman', serif" font-size="164" font-weight="bold" fill="#0878ad">т</text>
+  <path d="M92 420 Q256 366 420 420" fill="none" stroke="url(#blue)" stroke-width="15" stroke-linecap="round"/>
+  <path d="M128 446 Q256 404 384 446" fill="none" stroke="url(#gold)" stroke-width="7" stroke-linecap="round"/>
 </svg>
