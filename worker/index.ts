@@ -12,11 +12,11 @@ async function verifyPassword(password:string,stored:string){const [salt,hash]=s
 async function sign(value:string,secret:string){const key=await crypto.subtle.importKey("raw",enc.encode(secret),{name:"HMAC",hash:"SHA-256"},false,["sign"]);return b64(new Uint8Array(await crypto.subtle.sign("HMAC",key,enc.encode(value))));}
 async function makeSession(user:User,secret:string){const payload=b64(enc.encode(JSON.stringify({...user,exp:Date.now()+8*60*60*1000})));return payload+"."+await sign(payload,secret);}
 async function getUser(req:Request,env:Env):Promise<User|null>{const token=(req.headers.get("cookie")||"").split(";").map(x=>x.trim()).find(x=>x.startsWith("tt_session="))?.slice(11);if(!token||!env.SESSION_SECRET)return null;const [p,s]=token.split(".");if(!p||!s||!(await sign(p,env.SESSION_SECRET)===s))return null;try{const v=JSON.parse(new TextDecoder().decode(unb64(p)));if(v.exp<Date.now())return null;return await env.DB.prepare("SELECT id,email,role FROM users WHERE id=?").bind(v.id).first<User>()||null;}catch{return null;}}
-const cookie=(value:string,maxAge=28800)=>`tt_session=${value}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=${maxAge}`;
+const cookie=(value:string,maxAge=28800)=>`tt_session=${value}; HttpOnly; Secure; SameSite=None; Path=/; Max-Age=${maxAge}`;
 const slugify=(s:string)=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9а-яәіңғүұқөһ]+/gi,"-").replace(/^-|-$/g,"");
 const can=(u:User,roles:Role[])=>roles.includes(u.role);
 async function body(req:Request){try{return await req.json() as Record<string,any>}catch{return null}}
-export default {async fetch(req:Request,env:Env):Promise<Response>{
+async function handle(req:Request,env:Env):Promise<Response>{
  const url=new URL(req.url),path=url.pathname,method=req.method;
  if(method==="OPTIONS")return new Response(null,{status:204,headers:{"access-control-allow-origin":env.ALLOWED_ORIGIN||url.origin,"access-control-allow-methods":"GET,POST,PUT,DELETE,OPTIONS","access-control-allow-headers":"Content-Type","access-control-allow-credentials":"true","vary":"Origin"}});
  if(path==="/api/health")return json({ok:true,service:env.SITE_NAME||"Торғай тынысы API"});
@@ -53,4 +53,4 @@ export default {async fetch(req:Request,env:Env):Promise<Response>{
   return json({error:"API endpoint not found"},404);
  }
  return json({error:"Not found"},404);
-}};
+}\nexport default {async fetch(req:Request,env:Env):Promise<Response>{const res=await handle(req,env);const headers=new Headers(res.headers);const origin=req.headers.get("Origin");if(origin&&(!env.ALLOWED_ORIGIN||origin===env.ALLOWED_ORIGIN)){headers.set("Access-Control-Allow-Origin",origin);headers.set("Access-Control-Allow-Credentials","true");headers.set("Vary","Origin");}return new Response(res.body,{status:res.status,statusText:res.statusText,headers});}};
