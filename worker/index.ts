@@ -1,6 +1,6 @@
 /// <reference types="@cloudflare/workers-types" />
 export interface Env {
- DB:D1Database; MEDIA:R2Bucket; SITE_NAME:string; SESSION_SECRET:string; BOOTSTRAP_SECRET:string; ALLOWED_ORIGIN?:string;
+ DB:D1Database; MEDIA:R2Bucket; SITE_NAME:string; SESSION_SECRET:string; BOOTSTRAP_SECRET:string; TURNSTILE_SECRET:string; ALLOWED_ORIGIN?:string;
 }
 type Role="admin"|"editor"|"archivist"|"moderator"; type User={id:string,email:string,role:Role};
 const enc=new TextEncoder();
@@ -18,17 +18,18 @@ const cookie=(value:string,maxAge=28800)=>`tt_session=${value}; HttpOnly; Secure
 const slugify=(s:string)=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9а-яәіңғүұқөһ]+/gi,"-").replace(/^-|-$/g,"");
 const can=(u:User,roles:Role[])=>roles.includes(u.role);
 async function body(req:Request){try{return await req.json() as Record<string,any>}catch{return null}}
+async function verifyTurnstile(token:string,req:Request,env:Env){if(!token||!env.TURNSTILE_SECRET)return false;const form=new FormData();form.append("secret",env.TURNSTILE_SECRET);form.append("response",token);const ip=req.headers.get("CF-Connecting-IP");if(ip)form.append("remoteip",ip);try{const response=await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify",{method:"POST",body:form});const result=await response.json() as {success?:boolean};return result.success===true;}catch{return false;}}
 async function handle(req:Request,env:Env):Promise<Response>{
  const url=new URL(req.url),path=url.pathname,method=req.method;
  if(method==="OPTIONS")return new Response(null,{status:204,headers:{"access-control-allow-origin":env.ALLOWED_ORIGIN||url.origin,"access-control-allow-methods":"GET,POST,PUT,DELETE,OPTIONS","access-control-allow-headers":"Content-Type","access-control-allow-credentials":"true","vary":"Origin"}});
  if(path==="/api/health")return json({ok:true,service:env.SITE_NAME||"Торғай тынысы API"});
  if(path==="/api/auth/bootstrap"&&method==="POST"){
   const count=await env.DB.prepare("SELECT COUNT(*) AS n FROM users").first<{n:number}>();if((count?.n||0)>0)return json({error:"Алғашқы әкімші тіркеліп қойған"},409);
-  const v=await body(req);if(!v||v.secret!==env.BOOTSTRAP_SECRET||typeof v.email!=="string"||typeof v.password!=="string"||v.password.length<12)return json({error:"Құпия кілт, email және кемінде 12 таңбалы құпиясөз қажет"},400);
+  const v=await body(req);if(!v||v.secret!==env.BOOTSTRAP_SECRET||typeof v.email!=="string"||typeof v.password!=="string"||v.password.length<12||!(await verifyTurnstile(v.turnstileToken,req,env)))return json({error:"Құпия кілт, email, 12 таңбалы құпиясөз және Turnstile тексеруі қажет"},400);
   const id=crypto.randomUUID();await env.DB.prepare("INSERT INTO users(id,email,password_hash,role) VALUES(?,?,?,'admin')").bind(id,v.email.toLowerCase(),await passwordHash(v.password)).run();return json({ok:true,message:"Әкімші жасалды. Енді жүйеге кіріңіз."},201);
  }
  if(path==="/api/auth/login"&&method==="POST"){
-  const v=await body(req);if(!v||typeof v.email!=="string"||typeof v.password!=="string")return json({error:"Email және құпиясөз қажет"},400);
+  const v=await body(req);if(!v||typeof v.email!=="string"||typeof v.password!=="string")return json({error:"Email және құпиясөз қажет"},400);if(!(await verifyTurnstile(v.turnstileToken,req,env)))return json({error:"Turnstile тексеруінен өтіңіз"},400);
   const row=await env.DB.prepare("SELECT id,email,password_hash,role FROM users WHERE email=?").bind(v.email.toLowerCase()).first<any>();
   if(!row||!(await verifyPassword(v.password,row.password_hash)))return json({error:"Email немесе құпиясөз қате"},401);
   const token=await makeSession({id:row.id,email:row.email,role:row.role},env.SESSION_SECRET);return json({user:{id:row.id,email:row.email,role:row.role}},200,{"set-cookie":cookie(token),"access-control-allow-credentials":"true"});
@@ -36,7 +37,7 @@ async function handle(req:Request,env:Env):Promise<Response>{
  if(path==="/api/auth/logout"&&method==="POST")return json({ok:true},200,{"set-cookie":cookie("",0),"access-control-allow-credentials":"true"});
  if(path==="/api/auth/me"&&method==="GET"){const u=await getUser(req,env);return u?json({user:u}):json({user:null},401);}
  if(path.startsWith("/media/")&&method==="GET"){const key=decodeURIComponent(path.slice(7));if(!key||key.includes(".."))return json({error:"Not found"},404);const obj=await env.MEDIA.get(key);if(!obj)return json({error:"Not found"},404);return new Response(obj.body,{headers:{"content-type":obj.httpMetadata?.contentType||"application/octet-stream","content-length":String(obj.size),"cache-control":"public, max-age=3600","etag":obj.httpEtag,"content-disposition":"inline"}});}
- if(path==="/api/messages"&&method==="POST"){const v=await body(req);if(!v||typeof v.name!=="string"||typeof v.message!=="string"||v.name.trim().length<2||v.message.trim().length<10||v.message.length>5000)return json({error:"Аты-жөніңіз бен кемінде 10 таңбалы хабарлама енгізіңіз"},400);if(v.website)return json({ok:true},201);await env.DB.prepare("INSERT INTO reader_messages(name,email,message) VALUES(?,?,?)").bind(v.name.trim().slice(0,120),typeof v.email==="string"?v.email.slice(0,180):null,v.message.trim()).run();return json({ok:true,message:"Хабарлама редакцияға жіберілді."},201);}
+ if(path==="/api/messages"&&method==="POST"){const v=await body(req);if(!v||typeof v.name!=="string"||typeof v.message!=="string"||v.name.trim().length<2||v.message.trim().length<10||v.message.length>5000)return json({error:"Аты-жөніңіз бен кемінде 10 таңбалы хабарлама енгізіңіз"},400);if(v.website)return json({ok:true},201);if(!(await verifyTurnstile(v.turnstileToken,req,env)))return json({error:"Turnstile тексеруінен өтіңіз"},400);await env.DB.prepare("INSERT INTO reader_messages(name,email,message) VALUES(?,?,?)").bind(v.name.trim().slice(0,120),typeof v.email==="string"?v.email.slice(0,180):null,v.message.trim()).run();return json({ok:true,message:"Хабарлама редакцияға жіберілді."},201);}
  const publicArticle=path.match(/^\/api\/article\/([^/]+)$/);if(publicArticle&&method==="GET"){const slug=decodeURIComponent(publicArticle[1]);const row=await env.DB.prepare("SELECT id,title,slug,excerpt,body,category,cover_url,published_at,views FROM articles WHERE slug=? AND status='published'").bind(slug).first<any>();if(!row)return json({error:"Not found"},404);await env.DB.prepare("UPDATE articles SET views=views+1 WHERE id=?").bind(row.id).run();row.views+=1;return json(row);}
  if(path==="/api/news"&&method==="GET"){try{const {results}=await env.DB.prepare("SELECT id,title,slug,excerpt,category,cover_url,published_at,views FROM articles WHERE status='published' AND (published_at IS NULL OR datetime(published_at)<=datetime('now')) ORDER BY published_at DESC LIMIT 50").all();return json(results);}catch{return json({error:"Database not initialized"},503);}}
  if(path==="/api/issues"&&method==="GET"){try{const {results}=await env.DB.prepare("SELECT id,title,issue_number,issue_date,cover_url,file_key FROM issues ORDER BY issue_date DESC LIMIT 100").all();return json(results);}catch{return json({error:"Database not initialized"},503);}}
