@@ -14,7 +14,7 @@ npm install
 cp .env.example .env
 npm run dev
 ```
-`.env` ішіндегі `VITE_API_BASE` мәніне Worker API URL енгізіңіз.
+Production нұсқасында API және R2 файлдары Pages Functions арқылы same-origin service binding-пен проксиленеді. Жергілікті dev режимінде API URL-ін қажет болса `.env` ішіндегі `VITE_API_BASE` мәніне енгізіп, Worker `ALLOWED_ORIGIN` тізіміне localhost origin қосыңыз.
 
 ## Cloudflare ресурстарын дайындау
 1. D1 дерекқорын жасаңыз: `npx wrangler d1 create torgai-tynysy-db`.
@@ -31,7 +31,8 @@ npm run dev
 - Git repository: `guldanaerzhigit-lgtm/torgai-tynysy-new`
 - Build command: `npm run build`
 - Build output directory: `dist`
-- Environment variable: `VITE_API_BASE=https://<worker-domain>`
+- Environment variable: `VITE_API_BASE` бос мән (same-origin Pages Functions proxy)
+- Pages Functions service binding: `API` → `torgai-tynysy-api`
 - Node.js build environment: қазіргі LTS нұсқасы.
 
 ## Алғашқы әкімшіні тіркеу
@@ -42,6 +43,9 @@ curl -X POST https://<worker-domain>/api/auth/bootstrap \
   -d '{"secret":"<BOOTSTRAP_SECRET>","email":"admin@example.kz","password":"<12+ character strong password>"}'
 ```
 Алғашқы әкімші жасалған соң bootstrap endpoint автоматты түрде 409 қайтарады. Құпия мәндерді GitHub-қа немесе frontend env-ке қоспаңыз.
+
+## Pages Functions proxy
+`functions/api/[[path]].js` және `functions/media/[[path]].js` Pages-тен Worker-ге service binding арқылы сұрауларды өткізеді. Бұл авторизация cookie-ін сол Pages доменінде сақтауға мүмкіндік береді.
 
 ## CMS
 - `/admin` — редакция кабинеті.
