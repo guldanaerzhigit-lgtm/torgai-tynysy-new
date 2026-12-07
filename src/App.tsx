@@ -21,7 +21,7 @@ function safeArticleHtml(input:string){
  const images=Array.from(doc.body.querySelectorAll("img"));
  for(const img of images){
   const own=img.getAttribute("style")||"";
-  const parent=img.closest("p,div");
+  const parent=img.closest("p,div") as HTMLElement | null;
   const parentStyle=parent?.getAttribute("style")||"";
   const get=(raw:string,key:string)=>new RegExp("(?:^|;)\\s*"+key+"\\s*:\\s*([^;]+)","i").exec(raw)?.[1]?.trim().toLowerCase()||"";
   const float=get(own,"float")||get(parentStyle,"float");
