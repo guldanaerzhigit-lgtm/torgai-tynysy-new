@@ -1,6 +1,7 @@
 name = "torgai-tynysy-api"
 main = "worker/index.ts"
-compatibility_date = "2024-12-05"
+compatibility_date = "2026-12-07"
+migrations_dir = "migrations"
 
 [[d1_databases]]
 binding = "DB"
@@ -13,3 +14,4 @@ bucket_name = "torgai-tynysy-media"
 
 [vars]
 SITE_NAME = "Торғай тынысы"
+ALLOWED_ORIGIN = "https://YOUR-PAGES-PROJECT.pages.dev"
