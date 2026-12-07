@@ -56,8 +56,8 @@ function safeArticleHtml(input:string){
     }
     const style=safeStyle(el.getAttribute("style")||"",el.tagName);
     if(style)el.setAttribute("style",style);else el.removeAttribute("style");
-    if(el.tagName==="A"){const href=el.getAttribute("href")||"";if(!/^https:\\/\\//i.test(href)&&!href.startsWith("mailto:"))el.removeAttribute("href");else{el.setAttribute("target","_blank");el.setAttribute("rel","noopener noreferrer");}}
-    if(el.tagName==="IMG"){const src=el.getAttribute("src")||"";if(!src.startsWith("/media/images/")&&!/^https:\\/\\//i.test(src))el.remove();}
+    if(el.tagName==="A"){const href=el.getAttribute("href")||"";if(!href.toLowerCase().startsWith("https://")&&!href.startsWith("mailto:"))el.removeAttribute("href");else{el.setAttribute("target","_blank");el.setAttribute("rel","noopener noreferrer");}}
+    if(el.tagName==="IMG"){const src=el.getAttribute("src")||"";if(!src.startsWith("/media/images/")&&!src.toLowerCase().startsWith("https://"))el.remove();}
     walk(el);
    }else if(child.nodeType!==3)child.parentNode?.removeChild(child);
   }
