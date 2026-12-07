@@ -8,7 +8,7 @@ const json=(data:unknown,status=200,headers:Record<string,string>={})=>new Respo
 const b64=(bytes:Uint8Array)=>btoa(String.fromCharCode(...bytes)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 const unb64=(s:string)=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")+"===".slice((s.length+3)%4)),c=>c.charCodeAt(0));
 const random=(n=16)=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a;};
-async function passwordHash(password:string,salt=b64(random())){const key=await crypto.subtle.importKey("raw",enc.encode(password),"PBKDF2",false,["deriveBits"]);const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:enc.encode(salt),iterations:210000,hash:"SHA-256"},key,256);return salt+"."+b64(new Uint8Array(bits));}
+async function passwordHash(password:string,salt=b64(random())){const key=await crypto.subtle.importKey("raw",enc.encode(password),"PBKDF2",false,["deriveBits"]);const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:enc.encode(salt),iterations:100000,hash:"SHA-256"},key,256);return salt+"."+b64(new Uint8Array(bits));}
 async function verifyPassword(password:string,stored:string){const [salt,hash]=stored.split(".");return !!salt&&!!hash&&(await passwordHash(password,salt)).split(".")[1]===hash;}
 async function sign(value:string,secret:string){const key=await crypto.subtle.importKey("raw",enc.encode(secret),{name:"HMAC",hash:"SHA-256"},false,["sign"]);return b64(new Uint8Array(await crypto.subtle.sign("HMAC",key,enc.encode(value))));}
 async function makeSession(user:User,secret:string){const payload=b64(enc.encode(JSON.stringify({...user,exp:Date.now()+8*60*60*1000})));return payload+"."+await sign(payload,secret);}
