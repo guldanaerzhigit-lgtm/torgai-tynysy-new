@@ -35,3 +35,80 @@
 .brandmark{display:block;object-fit:contain;flex:0 1 250px;width:250px;height:auto;max-width:38vw;background:transparent;border:0}
 @media(max-width:800px){.brandmark{width:220px;max-width:52vw;height:auto;flex-basis:220px}}
 @media(max-width:460px){.brandmark{width:190px;max-width:56vw;flex-basis:190px}}
+
+
+/* Editorial dashboard */
+.statsgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:24px 0}
+.statcard{min-height:112px;padding:20px;border:1px solid var(--line,#e5e7eb);background:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.statcard span{font-size:13px;color:#75808c;line-height:1.4}
+.statcard strong{font-family:Georgia,serif;font-size:34px;line-height:1;color:#10243a}
+.statsactions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.adminnav{position:sticky;top:16px;align-self:start}
+.adminnav button{cursor:pointer}
+@media(max-width:900px){.statsgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.adminnav{position:static}}
+@media(max-width:480px){.statsgrid{gap:8px}.statcard{padding:14px;min-height:96px}.statcard strong{font-size:28px}.statsactions>*{width:100%;justify-content:center}}
+
+.adminfilters{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:10px;margin:16px 0}
+.adminfilters input,.adminfilters select{width:100%;min-width:0}
+@media(max-width:560px){.adminfilters{grid-template-columns:1fr}}
+
+/* Full article editing workspace */
+.editorheading{margin:18px 0 24px}.editorheading>label{display:block}.editorheading textarea{width:100%;min-height:320px;resize:vertical;line-height:1.75;font-family:inherit}.editoractions{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}.editoractions button{min-height:40px}.articlepreview{border:1px solid var(--line,#ddd);background:#fafafa;padding:18px;margin:14px 0;border-radius:4px}.articlepreview>b{display:block;margin-bottom:12px;color:#7b3545}.articlepreview>div{white-space:pre-wrap;line-height:1.8;color:#283747;overflow-wrap:anywhere}.coverpreview{display:flex;align-items:center;gap:16px;margin:14px 0;padding:12px;border:1px solid var(--line,#ddd)}.coverpreview img{width:150px;height:100px;object-fit:cover}.editorheading .hint,.admincontent form .hint{display:block;margin-top:6px}
+@media(max-width:560px){.editoractions{display:grid;grid-template-columns:1fr 1fr}.editoractions button{width:100%;justify-content:center}.coverpreview{align-items:flex-start}.coverpreview img{width:112px;height:84px}}
+
+/* Mobile layout hardening — prevent archive cards and long content from overflowing */
+@media (max-width: 800px) {
+  html, body, #root { max-width: 100%; }
+  .wrap, .page, main { min-width: 0; }
+  .archiveband, .archiveband > *, .issue, .issue > * { min-width: 0; max-width: 100%; }
+  .archiveband .issue { width: 100%; }
+  .archiveband .issue > div { min-width: 0; overflow-wrap: anywhere; }
+  .archiveband .issue b,
+  .archiveband .issue p,
+  .archiveband .issue a { overflow-wrap: anywhere; }
+  .navinner { overflow-x: hidden; }
+  .newcard, .issuecard, .admincontent, .adminlayout { min-width: 0; }
+  .articlebody, .articlepage h1, .page h1 { overflow-wrap: anywhere; }
+  .pdfdetails iframe { max-width: 100%; }
+}
+@media (max-width: 600px) {
+  .archiveband { padding: 22px 18px; }
+  .archiveband .issue {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 12px;
+    overflow: hidden;
+  }
+  .archiveband .issuecover {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1.16 / 1;
+    flex: none;
+    padding: 22px;
+  }
+  .archiveband .issuecover strong { font-size: clamp(22px, 7vw, 32px); }
+  .archiveband .issue > div { width: 100%; }
+  .pdfdetails iframe { height: min(68svh, 560px); min-height: 360px; }
+  .articlebody { font-size: 15px; line-height: 1.85; }
+  .contactform input, .contactform textarea,
+  .commentform input, .commentform textarea,
+  .searchbar input, .archivefilters input, .archivefilters select,
+  .admincontent input, .admincontent textarea, .admincontent select {
+    font-size: 16px;
+  }
+  button, .readbtn, .outlinebtn, .pagination button {
+    min-height: 44px;
+  }
+}
+@media (max-width: 360px) {
+  .wrap { width: calc(100% - 24px); }
+  .masthead { gap: 8px; }
+  .brandmark { max-width: 54vw; }
+  .headtools { gap: 4px; }
+  .hero h1 { font-size: 25px; }
+  .archiveband { padding: 18px 14px; }
+  .adminnav button { min-width: 0; overflow-wrap: anywhere; }
+}
