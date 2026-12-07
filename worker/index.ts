@@ -18,6 +18,9 @@ const allowed=(req:Request,env:Env)=>isAllowedOrigin(req.headers.get("Origin")||
 const cookie=(value:string,maxAge=28800)=>`tt_session=${value}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=${maxAge}`;
 const slugify=(s:string)=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9а-яәіңғүұқөһ]+/gi,"-").replace(/^-|-$/g,"");
 const categoryExists=async(env:Env,name:string)=>!!(await env.DB.prepare("SELECT id FROM categories WHERE name_kk=?").bind(name).first());
+async function writeModerationLog(env:Env,user:User,action:string,targetType:string,targetId:string,details:string){
+ await env.DB.prepare("INSERT INTO moderation_logs(actor_id,actor_email,action,target_type,target_id,details) VALUES(?,?,?,?,?,?)").bind(user.id,user.email,action,targetType,String(targetId),details.slice(0,2000)).run();
+}
 const validArticleFields=(v:Record<string,any>)=>typeof v.title==="string"&&v.title.trim().length>0&&v.title.trim().length<=250&&typeof v.body==="string"&&v.body.trim().length>0&&v.body.length<=200000&&(!v.excerpt||typeof v.excerpt==="string"&&v.excerpt.length<=600)&&(!v.cover_url||typeof v.cover_url==="string"&&(v.cover_url.startsWith("/media/images/")||/^https:\/\//i.test(v.cover_url)));
 const can=(u:User,roles:Role[])=>roles.includes(u.role);
 async function body(req:Request){try{return await req.json() as Record<string,any>}catch{return null}}
