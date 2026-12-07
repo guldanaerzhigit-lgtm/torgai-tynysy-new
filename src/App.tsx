@@ -26,15 +26,23 @@ function ArticlePage(){const {id}=useParams();const [article,setArticle]=useStat
  if(!article)return <main className="wrap page"><h1>Жаңалық</h1><p className="lead">{error||"Жүктелуде…"}</p><Link to="/news">← Жаңалықтарға оралу</Link></main>;
  const excerptText=String(article.excerpt||"").trim();
  const bodyText=String(article.body||"").trim();
- const words=excerptText.split(/\s+/).filter(Boolean);
- let cursor=0;
- let matches=words.length>0;
- for(const word of words){
-   while(/\s/.test(bodyText[cursor]||"")&&cursor<bodyText.length) cursor++;
-   if(bodyText.slice(cursor,cursor+word.length).toLowerCase()!==word.toLowerCase()){matches=false;break;}
-   cursor+=word.length;
+ // Excerpt мәтіні мақала мәтінінің басында қайталанса, тыныс белгілері мен
+ // бос орындардағы айырмашылықтарды елемей, сол бөлікті бір рет қана көрсетеміз.
+ const normalizedExcerpt=excerptText.toLocaleLowerCase().replace(/[\s\p{P}\p{S}]+/gu,"");
+ let matchedChars=0;
+ let bodyEnd=0;
+ if(normalizedExcerpt){
+   for(let i=0;i<bodyText.length&&matchedChars<normalizedExcerpt.length;i++){
+     const char=bodyText[i];
+     if(/[\s\p{P}\p{S}]/u.test(char)) continue;
+     if(char.toLocaleLowerCase()!==normalizedExcerpt[matchedChars]){matchedChars=-1;break;}
+     matchedChars++;
+     bodyEnd=i+1;
+   }
  }
- const displayBody=matches?bodyText.slice(cursor).trim():bodyText;
+ const displayBody=normalizedExcerpt&&matchedChars===normalizedExcerpt.length
+   ?bodyText.slice(bodyEnd).replace(/^[\s\p{P}\p{S}]+/u,"").trim()
+   :bodyText;
  return <main className="wrap page articlepage"><span className="eyebrow">{article.category}</span><h1>{article.title}</h1><div className="articlemeta">{article.published_at||""} · <Eye size={15}/> {article.views} қаралым</div>{article.cover_url&&<img className="articlecover" src={article.cover_url} alt=""/>}{excerptText&&<p className="lead">{excerptText}</p>}<div className="articlebody">{displayBody}</div><section className="comments"><span className="eyebrow">ОҚЫРМАН ПІКІРІ</span><h2>Пікірлер ({comments.length})</h2>{comments.length?comments.map(comment=><article className="commentitem" key={comment.id}><b>{comment.name}</b><small>{comment.created_at}</small><p>{comment.message}</p></article>):<p className="hint">Әзірге жарияланған пікір жоқ. Алғашқы пікір қалдырыңыз!</p>}<form className="commentform" onSubmit={submitComment}><h3>Пікір қалдыру</h3><label>Атыңыз<input required minLength={2} maxLength={120} value={name} onChange={e=>setName(e.target.value)} /></label><label>Пікіріңіз<textarea required minLength={3} maxLength={2000} rows={4} value={message} onChange={e=>setMessage(e.target.value)}/></label><Turnstile key={challengeKey} onToken={setToken}/>{notice&&<p className="success">{notice}</p>}{error&&<p className="error">{error}</p>}<button className="readbtn" disabled={busy||!token}>{busy?"Жіберілуде…":"Пікірді жіберу"}</button></form></section><Link to="/news" className="alllink">← Жаңалықтарға оралу</Link></main>}
 function Contact({letters=false}:{letters?:boolean}){const [name,setName]=useState("");const [email,setEmail]=useState("");const [message,setMessage]=useState("");const [turnstileToken,setTurnstileToken]=useState("");const [challengeKey,setChallengeKey]=useState(0);const [busy,setBusy]=useState(false);const [notice,setNotice]=useState("");const [error,setError]=useState("");async function submit(e:FormEvent){e.preventDefault();setBusy(true);setNotice("");setError("");try{const r=await fetch(api("/api/messages"),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name,email,message,turnstileToken})});const d:any=await r.json();if(!r.ok)throw new Error(d.error||"Жіберу мүмкін болмады");setNotice(d.message||"Хабарлама жіберілді.");setName("");setEmail("");setMessage("");setTurnstileToken("");setChallengeKey(k=>k+1);}catch(e:any){setError(e.message);}finally{setBusy(false);}}return <main className="wrap page"><span className="eyebrow">ТОРҒАЙ ТЫНЫСЫ</span><h1>{letters?"Оқырман хаттары":"Байланыс"}</h1><p className="lead">{letters?"Редакцияға ұсыныс, пікір немесе хат жолдаңыз.":"Редакцияға сұрақтарыңыз бен ұсыныстарыңызды жіберіңіз."}</p><form className="contactform" onSubmit={submit}><label>Аты-жөніңіз<input required minLength={2} maxLength={120} value={name} onChange={e=>setName(e.target.value)}/></label><label>Электронды пошта<input type="email" maxLength={180} value={email} onChange={e=>setEmail(e.target.value)} placeholder="name@example.kz"/></label><label>Хабарлама<textarea required minLength={10} maxLength={5000} rows={7} value={message} onChange={e=>setMessage(e.target.value)}/></label><Turnstile key={challengeKey} onToken={setTurnstileToken}/>{notice&&<p className="success">{notice}</p>}{error&&<p className="error">{error}</p>}<button className="readbtn" disabled={busy}>{busy?"Жіберілуде…":"Жіберу"}</button></form></main>}
 function About(){const [content,setContent]=useState<any>({});useEffect(()=>{fetch(api("/api/site-content/about")).then(r=>r.ok?r.json():{}).then(setContent).catch(()=>{});},[]);return <main className="wrap page aboutpage">
