@@ -55,6 +55,7 @@ curl -X POST https://<worker-domain>/api/auth/bootstrap \
 - Әкімші: қызметкерлерді басқару.
 - PDF: 20 МБ дейін; JPG/PNG/WEBP: 8 МБ дейін.
 - Авторизация cookie: HttpOnly, Secure, SameSite=None; API-де нақты Origin тексеріледі.
+- Cloudflare Turnstile: login, алғашқы әкімші тіркеу және оқырман хабарламалары қорғалған; site key Pages env, secret Worker secret ретінде сақталады.
 
 ## Қазіргі функционал
 - Басты бет және жаңалықтар тізімі (әзірге демонстрациялық карточкалар).
