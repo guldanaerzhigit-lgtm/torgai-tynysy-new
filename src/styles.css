@@ -187,8 +187,11 @@
 @media(max-width:460px){.editorialgrid .valuegrid{min-height:0}.gallerygrid .newcard img{height:220px}}
 
 
-/* Hide Summernote version and external links in the Help dialog footer */
-.summernote-wrap .note-modal .modal-footer,
-.summernote-wrap .note-help-dialog .modal-footer {
+/* Hide Summernote branding footer in the Help dialog (modal is appended to body) */
+.note-modal-footer,
+.note-modal .note-modal-footer,
+.note-help-dialog .note-modal-footer,
+.note-help-dialog .modal-footer,
+.note-modal .modal-footer {
   display: none !important;
 }
