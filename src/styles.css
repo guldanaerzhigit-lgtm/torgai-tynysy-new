@@ -112,3 +112,7 @@
   .archiveband { padding: 18px 14px; }
   .adminnav button { min-width: 0; overflow-wrap: anywhere; }
 }
+
+
+/* Summernote rich-text editor */
+.summernote-wrap{width:100%;margin:8px 0 14px}.summernote-wrap .note-editor{border:1px solid #d9e0e8;border-radius:10px;overflow:hidden;background:#fff}.summernote-wrap .note-toolbar{background:#f5f7fa;border-bottom:1px solid #e1e6ed;padding:7px}.summernote-wrap .note-btn{border:1px solid #dce2e9;background:#fff;color:#25364a;border-radius:5px}.summernote-wrap .note-editing-area{background:#fff}.summernote-wrap .note-editable{padding:18px;min-height:360px;font-family:Arial,sans-serif;font-size:16px;line-height:1.75;color:#243447}.summernote-wrap .note-statusbar{background:#f8fafc}.summernote-wrap .hint{display:block;margin-top:7px}.articlebody{overflow-wrap:anywhere}.articlebody img{max-width:100%;height:auto;border-radius:8px}.articlebody table{width:100%;border-collapse:collapse;margin:18px 0}.articlebody th,.articlebody td{border:1px solid #d9e0e8;padding:8px 10px}.articlebody blockquote{border-left:4px solid #8d2338;margin:18px 0;padding:8px 18px;background:#f7f8fa;color:#526174}.articlebody h2,.articlebody h3{margin:24px 0 12px;color:#10243a}.articlebody a{color:#8d2338;text-decoration:underline}@media(max-width:600px){.summernote-wrap .note-toolbar{padding:4px}.summernote-wrap .note-editable{min-height:280px;padding:12px}.summernote-wrap .note-btn{padding:4px 6px}}
