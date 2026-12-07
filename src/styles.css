@@ -51,3 +51,7 @@
 .adminfilters{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:10px;margin:16px 0}
 .adminfilters input,.adminfilters select{width:100%;min-width:0}
 @media(max-width:560px){.adminfilters{grid-template-columns:1fr}}
+
+/* Full article editing workspace */
+.editorheading{margin:18px 0 24px}.editorheading>label{display:block}.editorheading textarea{width:100%;min-height:320px;resize:vertical;line-height:1.75;font-family:inherit}.editoractions{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}.editoractions button{min-height:40px}.articlepreview{border:1px solid var(--line,#ddd);background:#fafafa;padding:18px;margin:14px 0;border-radius:4px}.articlepreview>b{display:block;margin-bottom:12px;color:#7b3545}.articlepreview>div{white-space:pre-wrap;line-height:1.8;color:#283747;overflow-wrap:anywhere}.coverpreview{display:flex;align-items:center;gap:16px;margin:14px 0;padding:12px;border:1px solid var(--line,#ddd)}.coverpreview img{width:150px;height:100px;object-fit:cover}.editorheading .hint,.admincontent form .hint{display:block;margin-top:6px}
+@media(max-width:560px){.editoractions{display:grid;grid-template-columns:1fr 1fr}.editoractions button{width:100%;justify-content:center}.coverpreview{align-items:flex-start}.coverpreview img{width:112px;height:84px}}
