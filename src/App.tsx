@@ -1,7 +1,11 @@
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import { Link, Route, Routes, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { Search, Menu, ArrowUpRight, CalendarDays, Eye, BookOpen, ChevronRight, LockKeyhole, LogOut, FileText, Upload, Users, Plus, Trash2 } from "lucide-react";
 const API=(import.meta as any).env?.VITE_API_BASE||"";
+declare global { interface Window { turnstile?: { render:(el:HTMLElement,options:{sitekey:string,callback:(token:string)=>void})=>string; remove:(id:string)=>void; reset:(id?:string)=>void; }; } }
+const TURNSTILE_SITEKEY=(import.meta as any).env?.VITE_TURNSTILE_SITEKEY||"0x4AAAAAAGkhYn-M0X79IneX";
+function Turnstile({onToken}:{onToken:(token:string)=>void}){const ref=useRef<HTMLDivElement>(null);const widget=useRef<string|null>(null);const callback=useRef(onToken);callback.current=onToken;useEffect(()=>{let timer:number|undefined;const mount=()=>{if(ref.current&&window.turnstile&&!widget.current){widget.current=window.turnstile.render(ref.current,{sitekey:TURNSTILE_SITEKEY,callback:(token:string)=>callback.current(token)});}else if(!window.turnstile){timer=window.setTimeout(mount,250);}};mount();return()=>{if(timer)window.clearTimeout(timer);if(widget.current&&window.turnstile){window.turnstile.remove(widget.current);widget.current=null;}};},[]);return <div className="turnstile" ref={ref}/>;}
+
 const api=(path:string)=>API+path;
 const nav=["Басты бет","Жаңалықтар","Аудан тынысы","Қоғам","Саясат","Экономика","Мәдениет","Білім","Спорт","Ауыл шаруашылығы","Газет мұрағаты","Байланыс"];
 const seed=[
