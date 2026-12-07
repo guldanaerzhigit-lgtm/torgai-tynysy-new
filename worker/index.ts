@@ -1,3 +1,4 @@
+/// <reference types="@cloudflare/workers-types" />
 export interface Env {
  DB:D1Database; MEDIA:R2Bucket; SITE_NAME:string; SESSION_SECRET:string; BOOTSTRAP_SECRET:string; ALLOWED_ORIGIN?:string;
 }
