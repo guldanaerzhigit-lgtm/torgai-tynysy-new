@@ -195,3 +195,12 @@
 .note-modal .modal-footer {
   display: none !important;
 }
+
+
+/* Header clock/date on the left and live Torgai temperature on the right */
+.topinner{justify-content:space-between;gap:12px}
+.topdate{display:flex;align-items:center;gap:18px;min-width:0}
+.topclock{font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.04em;color:#fff}
+.topweather{white-space:nowrap;font-weight:700;color:#f0d28a}
+@media(max-width:800px){.topinner{justify-content:space-between;height:42px}.topdate{gap:10px}.topdate>span:last-child{font-size:10px}.topclock{font-size:12px}.topweather{font-size:10px}}
+@media(max-width:380px){.topdate{gap:6px}.topdate>span:last-child{font-size:9px}.topweather{font-size:9px}}
