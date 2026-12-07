@@ -9,3 +9,5 @@
 
 .articlepage{max-width:900px}.articlepage h1{font-size:clamp(32px,5vw,48px);line-height:1.2}.articlemeta{display:flex;align-items:center;gap:8px;color:#82909b;font-size:12px;margin:18px 0 25px}.articlecover{width:100%;max-height:480px;object-fit:cover}.articlebody{white-space:pre-wrap;font-size:16px;line-height:2;color:#344454;margin:30px 0 45px}.pdfdetails{margin-top:14px}.pdfdetails summary{cursor:pointer;color:#812d43;font-size:12px;font-weight:700}.pdfdetails iframe{width:100%;height:520px;border:1px solid #e2e6e9;margin-top:12px}
 .itemactions{display:flex;align-items:center;gap:10px}.itemactions button{display:flex;align-items:center;gap:5px;background:none;color:#812d43;font-size:11px;cursor:pointer}
+
+.searchbar{display:flex;gap:8px;padding:12px 0}.searchbar input{flex:1;min-width:0;border:1px solid #dce1e5;padding:12px 14px;font:inherit;font-size:13px}.searchbar button{border:0;background:#812d43;color:white;padding:0 22px;font-weight:700;cursor:pointer}
