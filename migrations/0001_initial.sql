@@ -1,0 +1,10 @@
+PRAGMA foreign_keys = ON;
+CREATE TABLE IF NOT EXISTS users (id TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE, password_hash TEXT NOT NULL, role TEXT NOT NULL CHECK(role IN ('admin','editor','archivist','moderator')), created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS categories (id INTEGER PRIMARY KEY AUTOINCREMENT, name_kk TEXT NOT NULL, slug TEXT NOT NULL UNIQUE);
+CREATE TABLE IF NOT EXISTS articles (id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, slug TEXT NOT NULL UNIQUE, excerpt TEXT, body TEXT NOT NULL, category TEXT NOT NULL, author_id TEXT, cover_url TEXT, status TEXT NOT NULL DEFAULT 'draft' CHECK(status IN ('draft','published','scheduled')), published_at TEXT, seo_title TEXT, seo_description TEXT, views INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY(author_id) REFERENCES users(id));
+CREATE INDEX IF NOT EXISTS idx_articles_status_date ON articles(status,published_at DESC);
+CREATE TABLE IF NOT EXISTS issues (id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, issue_number TEXT NOT NULL, issue_date TEXT NOT NULL, cover_url TEXT, file_key TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE INDEX IF NOT EXISTS idx_issues_date ON issues(issue_date DESC);
+CREATE TABLE IF NOT EXISTS gallery (id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, image_key TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS reader_messages (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, email TEXT, message TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'new', created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+INSERT OR IGNORE INTO categories(name_kk,slug) VALUES ('Аудан тынысы','audan-tynysy'),('Қоғам','kogam'),('Саясат','sayasat'),('Экономика','ekonomika'),('Мәдениет','madeniet'),('Білім','bilim'),('Спорт','sport'),('Ауыл шаруашылығы','auyl-sharuashylygy');
