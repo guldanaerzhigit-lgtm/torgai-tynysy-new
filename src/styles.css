@@ -11,3 +11,4 @@
 .itemactions{display:flex;align-items:center;gap:10px}.itemactions button{display:flex;align-items:center;gap:5px;background:none;color:#812d43;font-size:11px;cursor:pointer}
 
 .searchbar{display:flex;gap:8px;padding:12px 0}.searchbar input{flex:1;min-width:0;border:1px solid #dce1e5;padding:12px 14px;font:inherit;font-size:13px}.searchbar button{border:0;background:#812d43;color:white;padding:0 22px;font-weight:700;cursor:pointer}
+.moderation .adminitem{gap:18px}.moderation .adminitem span{display:grid;gap:5px}.moderation .adminitem small{color:#89949d;font-size:10px}
