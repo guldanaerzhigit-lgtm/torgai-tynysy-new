@@ -16,3 +16,14 @@ jobs:
       - run: npm audit --audit-level=high
       - run: npm run build
       - run: npm run typecheck
+      - name: Build Worker bundle
+        run: |
+          mkdir -p dist-worker
+          npx esbuild worker/index.ts --bundle --format=esm --target=es2022 --outfile=dist-worker/index.js
+      - name: Upload Worker bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: torgai-tynysy-worker
+          path: dist-worker/index.js
+          if-no-files-found: error
+          retention-days: 3
