@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /admin
-Sitemap: https://torgai-tynysy-new.pages.dev/sitemap.xml
+
+Sitemap: https://torgaitynysy.kz/sitemap.xml
