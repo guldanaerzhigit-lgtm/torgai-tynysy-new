@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-label="Торғай тынысы">
+<defs>
+<linearGradient id="sea" x2=".8" y2="1"><stop stop-color="#b5a9f2"/><stop offset=".55" stop-color="#555be7"/><stop offset="1" stop-color="#1729c8"/></linearGradient>
+<linearGradient id="land" x2=".9" y2="1"><stop stop-color="#b4f23d"/><stop offset="1" stop-color="#36b52e"/></linearGradient>
+<linearGradient id="blue" x2="0" y2="1"><stop stop-color="#2637ed"/><stop offset="1" stop-color="#0717ad"/></linearGradient>
+<linearGradient id="pink" x2="0" y2="1"><stop stop-color="#ff267c"/><stop offset="1" stop-color="#b4007a"/></linearGradient>
+<linearGradient id="green"><stop stop-color="#77dc32"/><stop offset="1" stop-color="#25a83b"/></linearGradient>
+<clipPath id="g"><circle cx="235" cy="210" r="139"/></clipPath>
+</defs>
+<rect width="1200" height="420" fill="white"/>
+<circle cx="235" cy="210" r="143" fill="#1729c8"/>
+<circle cx="235" cy="210" r="139" fill="url(#sea)" stroke="#1a2bc5" stroke-width="3"/>
+<g clip-path="url(#g)" fill="url(#land)" stroke="#4bbd32" stroke-width="2.5" stroke-linejoin="round">
+<path d="M92 139 111 111 137 103 151 83 180 73 197 85 214 78 232 91 226 111 208 122 205 140 188 150 178 169 158 177 148 194 128 190 119 171 102 162Z"/>
+<path d="M174 185 192 174 209 184 218 202 208 222 199 245 184 260 173 248 164 225 166 204Z"/>
+<path d="M243 77 266 62 293 66 307 78 333 75 353 90 374 92 389 109 377 125 356 127 344 145 324 150 313 168 293 171 281 158 266 164 250 149 232 145 222 128 235 111Z"/>
+<path d="M321 175 342 160 365 166 381 185 374 207 359 220 345 215 335 197Z"/>
+<path d="M258 177 282 164 306 175 319 199 313 225 300 249 291 279 274 303 258 287 250 260 237 239 239 211Z"/>
+<path d="M193 254 216 246 234 258 238 281 228 303 220 328 207 349 193 334 188 310 177 288 180 268Z"/>
+<path d="M218 157Q229 148 239 156L235 169 225 174 217 167Z"/>
+</g>
+<ellipse cx="235" cy="210" rx="245" ry="57" transform="rotate(-23 235 210)" fill="none" stroke="#101fc5" stroke-width="8"/>
+<ellipse cx="235" cy="210" rx="245" ry="57" transform="rotate(-23 235 210)" fill="none" stroke="white" stroke-width="3"/>
+<path d="M430 102H923L1037 158H430Z" fill="url(#blue)" stroke="#111fc4" stroke-width="2.5"/>
+<path d="M430 102H923L968 124H430Z" fill="#7884ff" opacity=".35"/>
+<path d="M430 166H900L850 243H430Z" fill="url(#pink)" stroke="#a90a81" stroke-width="2.5"/>
+<path d="M430 166H900L875 183H430Z" fill="#ff8ab6" opacity=".28"/>
+<path d="M846 203H949V237H846Z" fill="url(#green)"/>
+<path d="M430 251H615L641 282H458Z" fill="url(#blue)"/>
+<path d="M14 143C92 111 222 142 374 226C433 258 478 281 508 271" fill="none" stroke="#101fc5" stroke-width="8" stroke-linecap="round"/>
+<path d="M14 143C92 111 222 142 374 226C433 258 478 281 508 271" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/>
+<path d="M16 282C122 267 266 199 398 112C432 90 454 89 475 100" fill="none" stroke="#101fc5" stroke-width="8" stroke-linecap="round"/>
+<path d="M16 282C122 267 266 199 398 112C432 90 454 89 475 100" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/>
+<path d="M440 70H574L552 91H440Z" fill="#101fc5"/>
+<g stroke="#101fc5" stroke-width="6"><path d="m591 70-15 22m35-22-15 22m35-22-15 22m35-22-15 22"/><path d="m583 267 18 23m3-23 18 23m3-23 18 23m3-23 18 23"/></g>
+<g font-family="Arial,DejaVu Sans,sans-serif" fill="white" text-anchor="middle">
+<text x="677" y="145" font-size="48" letter-spacing="12">ТОРҒАЙ</text>
+<text x="659" y="216" font-size="45" letter-spacing="9">ТЫНЫСЫ</text>
+</g>
+<circle cx="1000" cy="204" r="62" fill="white" stroke="#101fc5" stroke-width="8"/>
+<circle cx="1000" cy="204" r="51" fill="#e91479" stroke="white" stroke-width="4"/>
+<g stroke="white" stroke-width="3" stroke-linecap="round"><path d="M1000 161v8m0 70v8m-43-43h8m70 0h8"/><path d="M1000 204v-27m0 27h21" stroke-width="4"/></g>
+<circle cx="1000" cy="204" r="4" fill="white"/>
+</svg>
