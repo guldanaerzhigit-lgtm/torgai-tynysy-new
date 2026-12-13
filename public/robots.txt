@@ -1,9 +1,35 @@
+# Торғай тынысы — public pages may be indexed.
 User-agent: *
 Allow: /
 Disallow: /admin
+Disallow: /admin/
+Disallow: /api/private/
+
+# OpenAI search crawler for ChatGPT search.
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+
+# AI model-training crawler is separate from search visibility.
+User-agent: GPTBot
+Disallow: /
+
+# Other search and answer engines.
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /admin
+Disallow: /admin/
 
 Sitemap: https://torgaitynysy.kz/sitemap.xml
-
-# Optional guide for AI agents that support llms.txt
-# This file does not grant access to private or restricted areas.
 LLMs-Txt: https://torgaitynysy.kz/llms.txt
