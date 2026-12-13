@@ -32,4 +32,3 @@ Disallow: /admin
 Disallow: /admin/
 
 Sitemap: https://torgaitynysy.kz/sitemap.xml
-LLMs-Txt: https://torgaitynysy.kz/llms.txt
