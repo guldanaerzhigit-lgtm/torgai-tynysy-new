@@ -3,3 +3,7 @@ Allow: /
 Disallow: /admin
 
 Sitemap: https://torgaitynysy.kz/sitemap.xml
+
+# Optional guide for AI agents that support llms.txt
+# This file does not grant access to private or restricted areas.
+LLMs-Txt: https://torgaitynysy.kz/llms.txt
