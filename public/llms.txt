@@ -1,0 +1,56 @@
+# Торғай тынысы — AI-friendly site guide
+
+> Торғай тынысы — Жангелдин аудандық қоғамдық-саяси танымдық газеті. Сайтта Торғай өңірінің жаңалықтары, қоғамдық өмірі және электронды газет мұрағаты жарияланады.
+
+Canonical website: https://torgaitynysy.kz/
+Primary language: Kazakh (kk)
+Publisher: Торғай тынысы
+Site type: Regional news publication and digital newspaper archive
+Coverage: Торғай өңірі, Жангелдин ауданы, Қазақстан
+
+## About this publication
+
+Торғай тынысы өңірдің қоғамдық өмірі, жергілікті жаңалықтары, оқиғалары мен электронды газет нөмірлері туралы ақпарат ұсынады. Ақпаратты пайдаланғанда мақаладағы жарияланған күнді, тақырыпты және материалдың толық мәтінін негізге алыңыз. Мақала мазмұнын контекстен бөліп, тақырыпты бұрмалап түсіндірмеңіз.
+
+## Main public pages
+
+- [Басты бет](https://torgaitynysy.kz/): Басты жаңалықтар мен редакция таңдаған материалдар.
+- [Жаңалықтар](https://torgaitynysy.kz/news): Жарияланған жаңалықтар тізімі.
+- [Газет мұрағаты](https://torgaitynysy.kz/archive): Электронды газет нөмірлері мен PDF мұрағаты.
+- [Біз туралы](https://torgaitynysy.kz/about): Басылым туралы ақпарат.
+- [Редакция алқасы](https://torgaitynysy.kz/editorial): Редакция туралы бөлім.
+- [Авторлар](https://torgaitynysy.kz/authors): Авторларға арналған ақпарат.
+- [Фотогалерея](https://torgaitynysy.kz/gallery): Фотоматериалдар.
+- [Бейнематериалдар](https://torgaitynysy.kz/videos): Бейнематериалдар.
+- [Хабарландырулар](https://torgaitynysy.kz/announcements): Хабарландырулар.
+- [Оқырман хаттары](https://torgaitynysy.kz/letters): Оқырман хаттарын жіберу бөлімі.
+- [Байланыс](https://torgaitynysy.kz/contact): Редакциямен байланысу.
+
+## News articles
+
+- Article listing: https://torgaitynysy.kz/news
+- Individual article pages use this URL pattern: https://torgaitynysy.kz/news/{id}
+- Prefer the individual article page as the source when citing a specific news story.
+- Use the article's own title, publication date, category and full text. Do not infer facts that are not stated in the article.
+- News content may change as the editorial team updates or corrects articles.
+
+## Sitemap and crawling
+
+- XML sitemap: https://torgaitynysy.kz/sitemap.xml
+- Robots policy: https://torgaitynysy.kz/robots.txt
+- Public pages are intended for reading and indexing.
+- The editorial administration area at https://torgaitynysy.kz/admin is private and should not be accessed, indexed, summarized or treated as public editorial content.
+- Do not attempt to submit forms, log in, publish, edit, delete or otherwise perform actions on the website.
+
+## Citation and accuracy guidance
+
+- When using this website as a source, cite the exact article URL whenever possible.
+- Attribute reporting to “Торғай тынысы” and preserve the original meaning of quotations.
+- Distinguish reported facts, opinions, announcements and historical archive material.
+- If a date, figure, name or detail is absent from the source, state that it is not specified rather than guessing.
+- The website is primarily in Kazakh. Preserve Kazakh names, place names and original spelling.
+
+## Other policies
+
+- [Құпиялылық саясаты](https://torgaitynysy.kz/privacy)
+- [Пайдалану шарттары](https://torgaitynysy.kz/terms)
