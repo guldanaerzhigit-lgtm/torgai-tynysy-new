@@ -248,3 +248,14 @@
 .publication-details{margin:48px 0 20px;padding:clamp(22px,4vw,38px);border:1px solid #e6e9ec;border-radius:20px;background:linear-gradient(145deg,#fff 0%,#f8fafb 100%)}
 .publication-heading{max-width:760px;margin-bottom:24px}.publication-heading h2{margin:8px 0 10px;font-family:'Playfair Display',Georgia,serif;font-size:clamp(24px,3vw,32px);line-height:1.2;color:#173449}.publication-heading p{margin:0;color:#687985}.publication-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.publication-item{display:flex;flex-direction:column;gap:8px;min-width:0;padding:18px 20px;border:1px solid #e8ecef;border-radius:14px;background:#fff}.publication-item>span{font-size:12px;line-height:1.4;letter-spacing:.045em;text-transform:uppercase;color:#788895;font-weight:700}.publication-item strong{font-size:15px;line-height:1.55;color:#203b4d;overflow-wrap:anywhere}.publication-item small{font-size:12px;color:#89959d}.publication-item a{color:#176b8b;text-decoration:none}.publication-item a:hover{text-decoration:underline}.publication-certificate{border-color:#d7e4ea;background:#f4f9fb}.publication-certificate strong{font-size:20px;letter-spacing:.035em;color:#14516c}
 @media(max-width:640px){.publication-grid{grid-template-columns:1fr}.publication-details{margin-top:32px;padding:20px 16px;border-radius:16px}.publication-item{padding:16px}}
+
+
+/* Official publication information — compact editorial layout */
+.publication-list{display:block;max-width:900px;margin:28px auto 0}
+.publication-entry{display:block;padding:0 0 24px;margin:0 0 22px;border-bottom:1px solid #e7e9ed}
+.publication-entry:last-child{border-bottom:0}
+.publication-entry strong{display:block;font-size:1.08rem;font-weight:750;line-height:1.5;margin-bottom:3px;color:#17191d}
+.publication-entry div{font-size:1.04rem;line-height:1.65;color:#272b31;overflow-wrap:anywhere}
+.publication-entry a{color:inherit;text-decoration:none}
+.publication-entry a:hover{text-decoration:underline}
+.sitecontentform h3{margin:26px 0 14px;padding-top:18px;border-top:1px solid #e5e7eb}
