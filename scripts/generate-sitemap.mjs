@@ -1,6 +1,9 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 const origin = "https://torgaitynysy.kz";
+const latinizeSlug = (value) => String(value || "").toLowerCase()
+  .replace(/[әғқңөұүһіжшчцщяюёыйхъьэ]/g, (ch) => ({ә:"a",ғ:"g",қ:"q",ң:"n",ө:"o",ұ:"u",ү:"u",һ:"h",і:"i",ж:"zh",ш:"sh",ч:"ch",ц:"ts",щ:"shch",я:"ya",ю:"yu",ё:"yo",й:"y",ы:"y",х:"kh",ъ:"",ь:"",э:"e"}[ch] || ch)
+  .replace(/[^a-z0-9-]+/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "");
 const fixedPaths = ["/", "/news", "/archive", "/about", "/editorial", "/authors", "/gallery", "/videos", "/letters", "/announcements", "/privacy", "/terms", "/contact"];
 const escapeHtml = (v) => String(v ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 const plainText = (html) => String(html ?? "")
@@ -42,7 +45,8 @@ for (let i = 0; i < articles.length; i += 8) {
     } catch (error) {
       console.warn("SEO: detail fetch failed for " + slug + "; using listing data.", error);
     }
-    const canonical = origin + "/news/" + encodeURIComponent(slug);
+    const readableSlug = latinizeSlug(slug);
+    const canonical = origin + "/news/" + encodeURIComponent(readableSlug);
     const articleTitle = String(article.seo_title || article.title || "Жаңалық");
     const title = articleTitle + " | Торғай тынысы";
     const description = String(article.seo_description || article.excerpt || article.title || "Торғай тынысы жаңалығы").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 300);
