@@ -1,5 +1,8 @@
 const ORIGIN = "https://torgaitynysy.kz";
 const API_ORIGIN = "https://torgai-tynysy-api.guldanaerzhigit.workers.dev";
+const latinizeSlug = (value) => String(value || "").toLowerCase()
+  .replace(/[әғқңөұүһіжшчцщяюёыйхъьэ]/g, (ch) => ({ә:"a",ғ:"g",қ:"q",ң:"n",ө:"o",ұ:"u",ү:"u",һ:"h",і:"i",ж:"zh",ш:"sh",ч:"ch",ц:"ts",щ:"shch",я:"ya",ю:"yu",ё:"yo",й:"y",ы:"y",х:"kh",ъ:"",ь:"",э:"e"}[ch] || ch)
+  .replace(/[^a-z0-9-]+/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "");
 
 const escapeHtml = (value) => String(value ?? "")
   .replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
@@ -43,11 +46,14 @@ export async function onRequest(context) {
   try { article = await response.json(); } catch { return next(); }
   if (!article || typeof article !== "object" || !article.title || !article.slug) return next();
 
+  const readableSlug = latinizeSlug(article.slug);
+  if (slug !== readableSlug) return Response.redirect(ORIGIN + "/news/" + encodeURIComponent(readableSlug), 301);
+
   const shell = await next();
   if (!shell.ok) return shell;
   let html = await shell.text();
 
-  const canonical = ORIGIN + "/news/" + encodeURIComponent(String(article.slug));
+  const canonical = ORIGIN + "/news/" + encodeURIComponent(readableSlug);
   const title = String(article.seo_title || article.title) + " | Торғай тынысы";
   const description = String(article.seo_description || article.excerpt || article.title)
     .replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 300);
