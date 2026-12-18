@@ -1,5 +1,8 @@
 const ORIGIN = "https://torgaitynysy.kz";
 const API_ORIGIN = "https://torgai-tynysy-api.guldanaerzhigit.workers.dev";
+const latinizeSlug = (value) => String(value || "").toLowerCase()
+  .replace(/[әғқңөұүһіжшчцщяюёыйхъьэ]/g, (ch) => ({ә:"a",ғ:"g",қ:"q",ң:"n",ө:"o",ұ:"u",ү:"u",һ:"h",і:"i",ж:"zh",ш:"sh",ч:"ch",ц:"ts",щ:"shch",я:"ya",ю:"yu",ё:"yo",й:"y",ы:"y",х:"kh",ъ:"",ь:"",э:"e"}[ch] || ch)
+  .replace(/[^a-z0-9-]+/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "");
 const fixedPaths = ["/", "/news", "/archive", "/about", "/editorial", "/authors", "/gallery", "/videos", "/letters", "/announcements", "/privacy", "/terms", "/contact"];
 const xmlEscape = (value) => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&apos;");
 
@@ -15,7 +18,7 @@ export async function onRequest(context) {
     const urls = new Map(fixedPaths.map((path) => [ORIGIN + path, null]));
     for (const article of articles) {
       if (!article?.slug || !article?.published_at) continue;
-      const url = ORIGIN + "/news/" + encodeURIComponent(String(article.slug));
+      const url = ORIGIN + "/news/" + encodeURIComponent(latinizeSlug(article.slug));
       urls.set(url, article.updated_at || article.published_at || null);
     }
     const entries = [...urls.entries()].map(([url, modified]) =>
