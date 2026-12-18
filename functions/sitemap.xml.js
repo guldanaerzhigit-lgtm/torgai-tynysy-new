@@ -1,7 +1,7 @@
 const ORIGIN = "https://torgaitynysy.kz";
 const API_ORIGIN = "https://torgai-tynysy-api.guldanaerzhigit.workers.dev";
 const latinizeSlug = (value) => String(value || "").toLowerCase()
-  .replace(/[әғқңөұүһіжшчцщяюёыйхъьэ]/g, (ch) => ({ә:"a",ғ:"g",қ:"q",ң:"n",ө:"o",ұ:"u",ү:"u",һ:"h",і:"i",ж:"zh",ш:"sh",ч:"ch",ц:"ts",щ:"shch",я:"ya",ю:"yu",ё:"yo",й:"y",ы:"y",х:"kh",ъ:"",ь:"",э:"e",а:"a",б:"b",в:"v",г:"g",д:"d",е:"e",з:"z",и:"i",к:"k",л:"l",м:"m",н:"n",о:"o",п:"p",р:"r",с:"s",т:"t",у:"u",ф:"f"}[ch] || ch)
+  .replace(/[әғқңөұүһіжшчцщяюёыйхъьэ]/g, (ch) => ({ә:"a",ғ:"g",қ:"q",ң:"n",ө:"o",ұ:"u",ү:"u",һ:"h",і:"i",ж:"zh",ш:"sh",ч:"ch",ц:"ts",щ:"shch",я:"ya",ю:"yu",ё:"yo",й:"y",ы:"y",х:"kh",ъ:"",ь:"",э:"e",а:"a",б:"b",в:"v",г:"g",д:"d",е:"e",з:"z",и:"i",к:"k",л:"l",м:"m",н:"n",о:"o",п:"p",р:"r",с:"s",т:"t",у:"u",ф:"f"}[ch] || ch))
   .replace(/[^a-z0-9-]+/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "");
 const fixedPaths = ["/", "/news", "/archive", "/about", "/editorial", "/authors", "/gallery", "/videos", "/letters", "/announcements", "/privacy", "/terms", "/contact"];
 const xmlEscape = (value) => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&apos;");
