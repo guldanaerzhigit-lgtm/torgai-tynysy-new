@@ -78,7 +78,7 @@ for (let i = 0; i < articles.length; i += 8) {
       (imageUrl ? '<img src="' + escapeHtml(imageUrl) + '" alt="' + escapeHtml(article.title || "") + '" style="max-width:100%;height:auto;border-radius:12px">' : "") +
       '<div>' + bodyHtml + '</div><p><a href="/news">Жаңалықтарға оралу</a></p></article></main>';
     html = html.replace('<div id="root"></div>', prerender + '\n    <div id="root"></div>');
-    const dir = join("dist", "news", slug);
+    const dir = join("dist", "news", readableSlug);
     await mkdir(dir, { recursive: true });
     await writeFile(join(dir, "index.html"), html, "utf8");
     urls.set(canonical, article.updated_at || date || null);
