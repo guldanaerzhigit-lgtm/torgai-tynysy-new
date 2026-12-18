@@ -33,9 +33,14 @@ export async function onRequest(context) {
   const slug = String(params.slug || "");
   if (!slug || slug === "." || slug === ".." || slug.includes("/")) return next();
 
+  // Normalize old Cyrillic/URL-encoded slugs before looking up the article.
+  // This lets legacy links resolve, then redirect to the canonical Latin URL.
+  const normalizedSlug = latinizeSlug(slug);
+  if (!normalizedSlug) return next();
+
   let response;
   try {
-    const upstreamUrl = new URL("/api/article/" + encodeURIComponent(slug), API_ORIGIN);
+    const upstreamUrl = new URL("/api/article/" + encodeURIComponent(normalizedSlug), API_ORIGIN);
     response = await env.API.fetch(new Request(upstreamUrl, { headers: { accept: "application/json" } }));
   } catch {
     return next();
