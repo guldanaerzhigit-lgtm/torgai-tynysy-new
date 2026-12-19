@@ -26,7 +26,7 @@ Node.js 22 LTS орнатыңыз. Жоба түбірінде:
 ```bash
 npm ci
 npm run typecheck
-npm run build
+npm run build:hoster
 ```
 Нәтижесі `dist/` ішінде болады. Репозиторийдегі `.env.production` API-ді `https://api.torgaitynysy.kz` адресіне бағыттайды.
 
@@ -54,7 +54,7 @@ Frontend пен API бір негізгі доменнің HTTPS субдоме�
 Frontend коды өзгерген сайын:
 ```bash
 npm ci
-npm run build
+npm run build:hoster
 ```
 Жаңа `dist/` мазмұнын Hoster.kz document root-қа қайта жүктеңіз. Cloudflare Worker-ді тек backend коды немесе Worker конфигурациясы өзгергенде ғана deploy ету керек.
 
